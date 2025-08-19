@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 3px solid #4285f4;
+            padding-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        input[type="time"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #4285f4;
+            box-shadow: 0 0 5px rgba(66, 133, 244, 0.3);
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px dashed #ddd;
+            border-radius: 5px;
+            background-color: #fafafa;
+            cursor: pointer;
+        }
+
+        input[type="file"]:hover {
+            border-color: #4285f4;
+            background-color: #f0f8ff;
+        }
+
+        .submit-btn {
+            background-color: #4285f4;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background-color: #3367d6;
+        }
+
+        .submit-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            color: #4285f4;
+        }
+
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .error-message {
+            display: none;
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .file-info {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Monitoring Form</h1>
+        
+        <form id="monitoringForm">
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Date <span class="required">*</span></label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="time">Time <span class="required">*</span></label>
+                <input type="time" id="time" name="time" required>
+            </div>
+
+            <div class="form-group">
+                <label for="observedBy">Observed by (Your Name) <span class="required">*</span></label>
+                <input type="text" id="observedBy" name="observedBy" required>
+            </div>
+
+            <div class="form-group">
+                <label for="mobile">Your Mobile No. <span class="required">*</span></label>
+                <input type="tel" id="mobile" name="mobile" required>
+            </div>
+
+            <div class="form-group">
+                <label for="building">Building No. / Area <span class="required">*</span></label>
+                <select id="building" name="building" required>
+                    <option value="">Select Building</option>
+                    <option value="Satyajit Bhavan (UB-I)">Satyajit Bhavan (UB-I)</option>
+                    <option value="Vidyasagar Bhavan (UB-II)">Vidyasagar Bhavan (UB-II)</option>
+                    <option value="Prafulla Bhavan (UB-III)">Prafulla Bhavan (UB-III)</option>
+                    <option value="Jagadish Bhavan (UB-IV)">Jagadish Bhavan (UB-IV)</option>
+                    <option value="Rabindra Bhavan (UB-V)">Rabindra Bhavan (UB-V)</option>
+                    <option value="Rammohan Bhavan (UB-VI)">Rammohan Bhavan (UB-VI)</option>
+                    <option value="Aurobindo Bhavan (UB-VII)">Aurobindo Bhavan (UB-VII)</option>
+                    <option value="Vivekananda Bhavan (Nursing Building)">Vivekananda Bhavan (Nursing Building)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="roomLocation">Room No / Location <span class="required">*</span></label>
+                <input type="text" id="roomLocation" name="roomLocation" required>
+            </div>
+
+            <div class="form-group">
+                <label for="personInvolved">Faculty Name / Student Name / Person Involved <span class="required">*</span></label>
+                <input type="text" id="personInvolved" name="personInvolved" required>
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department <span class="required">*</span></label>
+                <select id="department" name="department" required>
+                    <option value="">Select Department</option>
+                    <option value="AGRI">AGRI</option>
+                    <option value="AHS">AHS</option>
+                    <option value="APTI">APTI</option>
+                    <option value="BIO">BIO</option>
+                    <option value="CE">CE</option>
+                    <option value="CHEM">CHEM</option>
+                    <option value="COMM">COMM</option>
+                    <option value="CSE">CSE</option>
+                    <option value="CSE-AI">CSE-AI</option>
+                    <option value="CSE-DSCS">CSE-DSCS</option>
+                    <option value="CSS">CSS</option>
+                    <option value="CST">CST</option>
+                    <option value="ECE">ECE</option>
+                    <option value="EE">EE</option>
+                    <option value="ENG">ENG</option>
+                    <option value="FNT">FNT</option>
+                    <option value="HM">HM</option>
+                    <option value="LAW">LAW</option>
+                    <option value="MATH">MATH</option>
+                    <option value="ME">ME</option>
+                    <option value="MGMT">MGMT</option>
+                    <option value="MM">MM</option>
+                    <option value="MSJ">MSJ</option>
+                    <option value="NURSING">NURSING</option>
+                    <option value="PHARMA">PHARMA</option>
+                    <option value="PHY">PHY</option>
+                    <option value="PSY">PSY</option>
+                    <option value="SOFT SKILLS">SOFT SKILLS</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="departmentMultiple">Department (for multiple) (Optional)</label>
+                <input type="text" id="departmentMultiple" name="departmentMultiple" placeholder="Enter additional departments if applicable">
+            </div>
+
+            <div class="form-group">
+                <label for="issueIdentified">Issue Identified <span class="required">*</span></label>
+                <textarea id="issueIdentified" name="issueIdentified" placeholder="Describe the issue in detail..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="fileUpload">Upload Photograph / Video / Any other Document (Optional)</label>
+                <input type="file" id="fileUpload" name="fileUpload" accept="image/*,video/*,.pdf,.doc,.docx,.txt" multiple>
+                <div class="file-info">Supported formats: Images, Videos, PDF, Word documents, Text files</div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Submit Form</button>
+        </form>
+
+        <div class="loading" id="loading">
+            <p>Submitting form... Please wait.</p>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <p>Form submitted successfully! Thank you for your submission.</p>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            <p>There was an error submitting the form. Please try again.</p>
+        </div>
+    </div>
+
+    <script>
+        // Replace with your Google Apps Script Web App URL
+        const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+
+        document.getElementById('monitoringForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const loading = document.getElementById('loading');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Hide previous messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            loading.style.display = 'block';
+            
+            try {
+                const formData = new FormData(this);
+                const data = {};
+                
+                // Get all form fields except file
+                for (let [key, value] of formData.entries()) {
+                    if (key !== 'fileUpload') {
+                        data[key] = value;
+                    }
+                }
+                
+                // Handle file uploads
+                const fileInput = document.getElementById('fileUpload');
+                if (fileInput.files.length > 0) {
+                    data.files = [];
+                    for (let i = 0; i < fileInput.files.length; i++) {
+                        const file = fileInput.files[i];
+                        const base64 = await fileToBase64(file);
+                        data.files.push({
+                            name: file.name,
+                            type: file.type,
+                            size: file.size,
+                            data: base64
+                        });
+                    }
+                }
+                
+                // Submit to Google Apps Script
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    successMessage.style.display = 'block';
+                    this.reset(); // Clear form
+                } else {
+                    throw new Error('Submission failed');
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                errorMessage.style.display = 'block';
+            } finally {
+                // Reset button state
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Form';
+                loading.style.display = 'none';
+            }
+        });
+        
+        // Convert file to base64
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result.split(',')[1]);
+                reader.onerror = error => reject(error);
+            });
+        }
+        
+        // Set today's date as default
+        document.getElementById('date').valueAsDate = new Date();
+    </script>
+</body>
+</html>
